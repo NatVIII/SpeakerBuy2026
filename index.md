@@ -1,5 +1,6 @@
 ---
 title: RVA Liberation Press Speaker Kit Fundraiser
+note: You can start this server for local development with `npx @11ty/eleventy --serve`
 ---
 # {{ title }}
 
@@ -12,9 +13,6 @@ I hope you can find it in you to support this effort, or, to instead use this bu
 ~ Natalie
 
 P.S. This is not just a fundraiser page, but also a guide on how you can build your own speaker setup. Want advice on how to organize everything for yourself? Reach out to me at rva.liberation.press@sl.natali.red !
-
-
-<img src = "./mic.svg" width=128></img>
 
 ## Equipment To Buy
 
