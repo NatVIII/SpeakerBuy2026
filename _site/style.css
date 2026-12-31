@@ -1,0 +1,863 @@
+*,
+*:before,
+*:after {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: 'ChicagoFLF';
+  src: url('./ChicagoFLF.ttf') format('truetype');
+  /* Safari, Android, iOS */
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('./OpenDyslexic-Regular.otf') format('opentype');
+}
+
+/* Takes precedence over FullCalendar's  styling. */
+:root {
+  color-scheme: light;
+  --background: #faf9f6;
+  --background-alt: #ccc;
+  --background-inner: #ddd;
+  --background-today: #8fdf82;
+  --border-outer: #000;
+  --border-inner: #fff;
+  --button-hover: #64707b;
+  --button-select: #1a252f;
+  --text-normal: #555;
+  --text-opp: #fff;
+  --text-faded: #aaa;
+  --text-linked: #4a1424;
+  --text-black: #000;
+  --text-white: #fff;
+  --rip-red: #fb4934;
+  --rip-orange: #fe8019;
+  --rip-yellow: #fabd2f;
+  --rip-green: #b8bb26;
+  --rip-blue: #83a598;
+  --rip-purple: #d3869b;
+  --fc-page-bg-color: var(--background);
+  --fc-border-color: var(--background-inner);
+  --fc-neutral-text-color: var(--text-faded);
+  --fc-neutral-bg-color: var(--background);
+  --fc-button-bg-color: var(--button-hover);
+  --fc-button-text-color: var(--text-opp);
+  --fc-button-border-color: var(--button-hover);
+  --fc-button-hover-bg-color: var(--button-select);
+  --fc-button-hover-border-color: var(--button-select);
+  --fc-button-active-bg-color: var(--button-select);
+  --fc-button-active-border-color: var(--border-outer);
+  --fc-event-bg-color: var(--rip-blue);
+  --fc-event-border-color: var(--rip-blue);
+  --fc-event-text-color: var(--text-normal);
+  --fc-event-selected-overlay-color: rgba(var(--border-outer), 0.25);
+  --fc-more-link-bg-color: var(--background-inner);
+  --fc-non-business-color: rgba(var(--border-outer), 0.3);
+  --fc-bg-event-color: var(--background-today);
+  --fc-list-event-hover-bg-color: var(--background);
+  --grave-bg: var(--background);
+  --grave-fg: var(--border-outer);
+  background-color: var(--background);
+  background-attachment: fixed;
+  --button-box-shadow:
+    inset -1px -1px 0px 0px var(--button-hover),
+    inset -2px -2px 0px 0px var(--background-alt),
+    inset 1px 1px 0px 0px var(--background-inner),
+    inset 2px 2px 0px 0px var(--background);
+  --button-hover-bezel:
+    0 0 0 1px var(--background-inner),
+    0 0 0 2px var(--background-inner),
+    0 0 0 3px var(--border-outer);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Highest precedence */
+:root .fc .fc-list-table td {
+  padding: 6px 14px;
+}
+html,
+body {
+  margin-top: 0;
+  /*-moz-user-select: none;*/
+  /*-webkit-user-select: none;*/
+  background-repeat: repeat;
+  margin: 16;
+  height: 100%;
+  font-family: 'ChicagoFLF', 'Times New Roman', 'Georgia', serif;
+  font-weight: normal;
+  color: var(--text-normal);
+}
+
+a {
+  color: var(--text-normal);
+}
+
+strong {
+  color: var(--text-black);
+  font-size: 1.05em;
+}
+
+table {
+
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+h1, h2, h3{
+  color: var(--text-black);
+}
+
+:focus {
+  outline: none;
+}
+
+::-moz-focus-inner {
+  border: 0;
+}
+
+/* Window layout */
+
+.calendar-container {
+  height: 95vh;
+}
+
+fc-theme-standard td,
+.fc-theme-standard th {
+  border: 1px solid var(--border-outer);
+}
+
+.fc-header-toolbar {
+  text-align: center;
+}
+
+.fc .fc-toolbar.fc-header-toolbar {
+  margin-bottom: min(0.75vh, 4px) !important;
+}
+
+.text-faded {
+  color: var(--text-faded);
+}
+
+.fc-toolbar-chunk {
+  padding-top: 4px;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+
+.fc-media-screen,
+.motd {
+  margin-top: 1vw;
+  margin-left: 1vw;
+  margin-right: 1vw;
+}
+
+.fc-media-screen,
+.fc .fc-popover,
+.popper-box-inner,
+.motd {
+  max-height: 90vh; /* Adjust the max height as needed */
+  overflow-y: auto;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: normal;
+  border: 1px solid var(--border-outer);
+  background: var(--background-alt);
+  box-shadow:
+    1px 2px var(--border-outer),
+    inset 1px 1px 0px 0px var(--border-inner),
+    inset -1px -1px 0px 0px var(--button-hover);
+}
+
+.window-box-effect {
+  font-family: 'ChicagoFLF', 'Times New Roman', 'Georgia', serif;
+  border: 1px solid var(--border-outer); 
+  background: var(--background-alt);
+  box-shadow: 1px 2px var(--border-outer), inset 1px 1px 0px 0px var(--border-inner), inset -1px -1px 0px 0px var(--button-hover);
+  padding: 0.1em 0.3em 0.2em;
+  display:inline-block;
+  align-items: center;
+  padding: 0.35em 0.25em 0.45em 0.25em;
+  white-space: nowrap;
+}
+
+.no-toppy {
+  padding-top: 0 !important;
+}
+
+.window-box-inner {
+  white-space: nowrap;
+  padding: 0.1em 0.5em 0.2em;
+  margin: 2px 4px 4px 4px;
+  border: 1px solid var(--border-outer);
+  background-color: var(--background-inner);
+  box-shadow:
+    -1px -1px 0px 0px var(--button-hover),
+    1px 1px 0px 0px var(--border-inner),
+    inset 1px 1px 0px 0px var(--border-inner),
+    inset -1px -1px 0px 0px var(--button-hover);
+}
+
+/* The daily content */
+.fc-view-harness,
+.fc-popover-body {
+  margin: 2px 4px 4px 4px;
+  border: 1px solid var(--border-outer);
+  background-color: var(--background-inner);
+  box-shadow:
+    -1px -1px 0px 0px var(--button-hover),
+    1px 1px 0px 0px var(--border-inner),
+    inset 1px 1px 0px 0px var(--border-inner),
+    inset -1px -1px 0px 0px var(--button-hover);
+}
+div.fc-scrollgrid-sync-inner:not(.fc-daygrid-day-frame) {
+  background-color: var(--background);
+}
+.fc-header-toolbar,
+.fc-popover-header {
+  width: 100%;
+  text-align: center;
+  font-size: inherit;
+  font-weight: inherit;
+  background-size: 3px 2px;
+  margin: 0 0 0 0;
+}
+
+.content .icon {
+  text-align: center;
+  margin: 1em 0;
+}
+
+.content ul {
+  list-style-type: none;
+  margin: 2px 0 1.5em 0;
+  padding: 0 0 0 2em;
+  font-size: 12px;
+}
+
+.footer {
+  width: 400px;
+  text-align: center;
+  margin: 2em auto 0;
+  font-size: 12px;
+}
+
+.fc .fc-button-primary,
+.fc .fc-button-primary:not(:disabled),
+.popper-box-inner button {
+  color: var(--border-outer);
+  font-family: 'ChicagoFLF';
+  font-size: min(1.2em);
+  background-color: var(--background-inner);
+  display: inline-block;
+  margin-bottom: 0px;
+  border-radius: 3px;
+  border: 1px solid var(--border-outer);
+  box-shadow: var(--button-box-shadow);
+}
+
+.fc-daygrid-week-number::before {
+  content: ''; /* Required for the pseudo-element to be generated */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--background-inner); /* Your desired background color */
+  z-index: -1; /* Position it under the text content */
+}
+
+.fc-button-active {
+  box-shadow:
+    var(--button-hover-bezel);
+}
+
+/* Hide only visually, but have it available for screenreaders & for SEO purposes. See h5bp.com/v */
+.visuallyhidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.clearfix:before,
+.clearfix:after {
+  content: " ";
+  display: table;
+}
+
+.clearfix:after {
+  clear: both;
+}
+
+.fc-daygrid-day {
+  --fc-border-color: var(--border-outer);
+}
+
+.fc .fc-toolbar-title {
+  font-size: min(5vw, 1.75em);
+  color: var(--text-normal);
+}
+
+/* Allow multi-day events to overflow to other days */
+.fc .fc-h-event .fc-event-time {
+  overflow-x: hidden;
+}
+
+.fc .fc-daygrid-day.fc-day-today {
+  /* The following is just for a simple background color */
+  /* --fc-today-bg-color: yellow; */
+  background:
+    repeating-linear-gradient(45deg,
+      transparent,
+      transparent 10px,
+      var(--background-inner) 10px,
+      var(--background-inner) 20px),
+    linear-gradient(to bottom,
+    var(--background),
+    var(--background));
+}
+
+.blurb-image {
+  color: var(--text-normal);
+  text-decoration: none !important;
+  font-size: min(5vw, 3em);
+  font-family: sans-serif;
+  letter-spacing: 0.15rem;
+  text-transform: lowercase;
+}
+  
+.blurb-text {
+  font-family: 'OpenDyslexic';
+  font-size: min(4vw, 2em);
+  text-align: center;
+  padding: min(1vw, 1.75em);
+  color: var(--text-normal);
+}
+
+.blurb-sub {
+  font-size: min(1.2em);
+  text-align: center;
+  color: var(--text-normal);
+}
+
+.motd {
+  font-size: min(1.2em);
+  text-align: center;
+  color: var(--text-white);
+  background-color: var(--rip-red);
+  padding-left:10%;
+  padding-right:10%;
+  border-radius: 0.1vw;;
+  padding-top: 0.5vw;
+  padding-bottom: 0.5vw;
+  padding-left: 0.5vw;
+  padding-right: 0.5vw;
+  display: inline-block;
+}
+
+.desc {
+  /* This causes issues with fc-h-events */
+  font-family: 'OpenDyslexic', serif;
+  padding: 18px;
+  font-size: min(1em);
+  color: var(--text-normal);
+}
+.desc a:link {
+   color: var(--text-linked); /*Richmond 233*/
+}
+
+.link-like {
+  color: var(--text-linked); /*Richmond 233*/
+  cursor: pointer;
+}
+
+.fc-event-title {
+  color: var(--text-normal);
+}
+
+.cat {
+  bottom: 10vh;
+  overflow: hidden;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+.popper-box-wrapper {
+  overflow-y: auto; /* This allows vertical scrolling when content overflows */
+  display: flex;
+  justify-content: center;
+    align-items: center;
+}
+
+.popper-box-inner {
+  display: flex;
+  padding: 1rem;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  margin-top: 0.5rem;
+  flex-direction: column;
+  max-width: 48rem;
+  border-radius: 0.5rem;
+  border-width: 1px;
+}
+
+.popper-box-wrapper .popper-box-inner .county-header {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2px;
+  font-size: min(2em);
+}
+.popper-box-wrapper .popper-box-inner .city-header {
+  vertical-align: middle;
+  float: right;
+  line-height: 30px;
+  margin-left: 36px;
+  font-size: min(0.75em);
+}
+
+.popper-box-inner input {
+  border: 1px solid var(--border-outer);
+  box-shadow: inset 1px 1px var(--background-alt),inset -1px -1px var(--text-faded);
+  text-indent: -99999em;
+  transform: scale(2.14286);
+}
+
+.popper-box-wrapper {
+  display: flex;
+  justify-content: center;
+    align-items: center;
+}
+
+.popper-box-inner h1 {
+  font-size: 1.375rem;
+}
+
+.popper-box-inner .city-header input {
+  font-size: 13px;
+  vertical-align: middle;
+  line-height: 20px;
+  margin-right: 6px;
+}
+
+.popper-box-inner .bottom {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.fc .fc-h-event .fc-event-time {
+  /* Fix time getting cut off for multi-day events */
+  overflow: visible;
+}
+
+.nowrap{
+  white-space: nowrap;
+}
+
+.popper-box-inner .bottom button {
+  font-size: 14px;
+}
+.popper-box-inner .bottom button:active {
+  transition: 0s 1s;
+  background-image:
+    linear-gradient(to bottom right, var(--rip-red), var(--rip-orange), var(--rip-yellow), var(--rip-green), var(--rip-blue), var(--rip-purple));
+}
+
+.county-input {
+  margin: 2px;
+  font-size: 18px;
+  height: 30px;
+  width: 30px;
+  text-align: center;
+  text-indent: -1.6px;
+  border: 1px solid var(--border-outer);
+  vertical-align: text-bottom;
+  padding: 0;
+  line-height: 18px;
+}
+
+.county-input:active {
+  /* Start transition for longer press. Note: since the popper itself has a transition it is probably using that. */
+  transition: 0s;
+  background-image:
+    linear-gradient(to bottom right, var(--rip-red), var(--rip-orange), var(--rip-yellow), var(--rip-green), var(--rip-blue), var(--rip-purple));
+}
+
+:root .fc .fc-daygrid-day-number {
+  text-decoration: dashed underline;
+  color: var(--text-normal);
+}
+
+.event-details {
+  color: var(--text-normal);
+  font-family:ChicagoFLF,Times New Roman,Georgia,serif;
+  font-size:14px;
+}
+
+.event-headers {
+  color:var(--text-normal);
+  font-size:16px
+}
+
+.color-stripe{ /* These stripes use colors derived from the gruvbox alt dark theme */
+  height:10px; 
+}
+
+.fundraiser-thermometer {
+  width: calc(100% - 24px);
+  max-width: 560px;
+  margin: 0 auto 20px;
+}
+
+.fundraiser-thermometer-track {
+  position: relative;
+  height: 24px;
+  padding: 2px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--background-inner);
+  border: 1px solid var(--border-outer);
+  box-shadow:
+    inset 1px 1px 0 0 var(--border-inner),
+    inset -1px -1px 0 0 var(--button-hover);
+}
+
+.fundraiser-thermometer-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.fundraiser-thermometer-fill {
+  width: var(--progress, 0%);
+  height: 100%;
+  background: var(--rip-green);
+  box-shadow: inset 1px 1px 0 0 var(--border-inner);
+}
+
+.fundraiser-thermometer-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(10% - 1px),
+      var(--button-hover) calc(10% - 1px),
+      var(--button-hover) 10%
+    ),
+    linear-gradient(
+      to right,
+      transparent calc(50% - 1px),
+      var(--border-outer) calc(50% - 1px),
+      var(--border-outer) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    );
+}
+
+.fundraiser-thermometer-needle {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: clamp(0px, calc(var(--progress, 0%) - 1px), calc(100% - 2px));
+  width: 2px;
+  background: var(--border-outer);
+  box-shadow: 0 0 0 1px var(--border-inner);
+  z-index: 1;
+}
+
+.fundraiser-thermometer-scale {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 3px;
+  margin-top: 4px;
+  font-family: "VT323", monospace;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--text-normal);
+}
+
+/* Styles for the image container */
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap; 
+}
+
+/* Shared styles for all images */
+.event-image, .cont-img, .cont-img-mid {
+  height:auto;
+  width:100%;
+  object-fit: cover;
+  border-radius: 2%;
+  border: 2px solid var(--button-hover);
+  margin: auto; /* Ensure the image is aligned at center */
+}
+
+.cont-img, .cont-img-mid {
+  max-width:100%;
+  width: auto;
+  vertical-align: top;
+  margin:2px
+}
+
+.cont-img-mid {
+  vertical-align: middle;
+}
+
+/* Styles for image-wrapper when there is only one image */
+.image-container .image-wrapper:first-of-type:nth-last-of-type(1) {
+  width: 95%;
+}
+
+/* Styles for the image wrappers when there are two images */
+.image-container .image-wrapper:first-of-type:nth-last-of-type(2),
+.image-container .image-wrapper:last-of-type:nth-of-type(2) {
+  width: calc(48% - 5px); /* take the margin into account */
+  margin-right: 5px;
+  margin-left: 5px;
+  box-sizing: border-box;
+}
+
+/* Styles for the image wrappers when there are three images */
+.image-container .image-wrapper:nth-of-type(n+2):nth-of-type(-n+3) {
+  width: calc(48% - 10px); /* take the margin into account */
+  margin-right: 5px;
+  margin-left: 5px;
+  box-sizing: border-box;
+}
+
+.image-container .image-wrapper:first-of-type:nth-last-of-type(3) {
+  width: 95%;
+}
+
+.badge, .badge-shadow-b, .badge-shadow-w, .badge-shadow {
+  display: inline-block;
+  height: 1.2em;
+  vertical-align: -0.2em;
+  width: auto;
+}
+
+/* Adjusting the CSS to target the anchor tags within event harnesses */
+.fc-daygrid-event-harness a {
+  display: block; /* Make sure the anchor tag fills the harness */
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%; /* Ensure it doesn't exceed the event harness */
+}
+
+.fc-scrollgrid-sync-inner {
+  color: var(--background);
+  overflow: hidden;
+}
+
+.fc-list-event-time {
+  color: var(--text-normal);
+}
+
+.cont-good, .cont-bad{
+  white-space: nowrap;
+  vertical-align: middle;
+  font-size: 30px; 
+  color: var(--rip-green);
+  padding: 0;
+  filter: hue-rotate(30deg);
+  text-shadow: 
+  -1px -1px 0 var(--border-outer),  
+   1px -1px 0 var(--border-outer),
+  -1px  1px 0 var(--border-outer),
+   1px  1px 0 var(--border-outer), /* Simulates a 1px black outline */
+  2px 2px 4px var(--button-hover); /* Adds a grey shadow */
+  /*filter: drop-shadow(-1px -1px 0 black) drop-shadow(1px -1px 0 black) drop-shadow(-1px 1px 0 black) drop-shadow(1px 1px 0 black) drop-shadow(2px 2px 4px black);*/
+}
+
+.cont-bad{
+  color: var(--rip-red); 
+  filter: hue-rotate(300deg);
+}
+
+/* Using this guide: https://moderncss.dev/pure-css-custom-checkbox-style/ */
+input[type="checkbox"] {
+  /* Add if not using autoprefixer */
+  -webkit-appearance: none;
+  appearance: none;
+  /* For iOS < 15 to remove gradient background */
+  background-color: var(--background-inner);
+  /* Not removed via appearance */
+  margin: 0;
+
+  font: inherit;
+  color: var(--background-alt);
+  width: 30px;
+  height: 30px;
+  transform: translateY(-0.075em);
+
+  display: inline-grid;
+  place-content: center;
+
+  border-radius: 3px;
+  border: 1px solid var(--border-outer);
+  box-shadow: inset 1px 1px var(--background-alt),inset -1px -1px var(--text-faded);
+  background-image: none;
+}
+
+input[type="checkbox"]:checked {
+  box-shadow: inset -1px -1px var(--background-alt),inset 1px 1px var(--text-faded);
+}
+
+
+input[type="checkbox"]::before {
+  content: "";
+  width: 1.2em;
+  height: 1.2em;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em var(--text-normal);
+
+  transform-origin: bottom left;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+.filterButton button {
+  font-size: 1.5em;
+  width: 100%;
+  padding-top: 0.2em;
+  padding-bottom: 0.2em;
+}
+
+/* Table Receipt Stuff */
+table {
+  position: relative;
+  display: table;
+  width: calc(100% - 24px);
+  max-width: 560px;
+  margin: 28px auto;
+  align-self: center;
+  padding: 24px 20px;
+  border-collapse: separate; /* Required so table padding & background-clip work */
+  border-spacing: 0;
+  background: #fffdf9;
+  color: #222;
+  font-family: "VT323", 'Courier New', Courier, monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  box-sizing: border-box;
+  /* Keeps the 10px top/bottom serrated area unclipped inside scroll containers */
+  background-clip: padding-box;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+}
+
+/* Serrated paper edges directly on the table */
+table::before,
+table::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+/* Sharp top zigzag teeth */
+table::before {
+  top: -10px;
+  background-image:
+    linear-gradient(135deg, transparent 50%, #fffdf9 50%),
+    linear-gradient(225deg, transparent 50%, #fffdf9 50%);
+}
+
+/* Sharp bottom zigzag teeth */
+table::after {
+  bottom: -10px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #fffdf9 50%),
+    linear-gradient(315deg, transparent 50%, #fffdf9 50%);
+}
+
+/* Header cells */
+th {
+  padding: 8px 6px;
+  vertical-align: top;
+  border-top: 2px dashed #555;
+  border-bottom: 2px dashed #555;
+  font-size: 15px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Data cells */
+td {
+  padding: 8px 6px;
+  vertical-align: top;
+  border-bottom: 1px dotted #ccc;
+}
+
+/* Bottom solid receipt line on the final row */
+tbody tr:last-child td {
+  border-bottom: 2px solid #222;
+  padding-bottom: 12px;
+}
+
+/* Column 1: Equipment */
+th:nth-child(1),
+td:nth-child(1) {
+  padding-left: 0;
+  font-weight: bold;
+}
+
+/* Column 2: Quantity */
+th:nth-child(2),
+td:nth-child(2) {
+  padding-right: 14px;
+  white-space: nowrap;
+}
+
+/* Column 3: Cost + Link */
+th:nth-child(3),
+td:nth-child(3) {
+  white-space: nowrap;
+}
+
+
+/* Links inside table cells (overrides .desc a:link) */
+td a,
+td a:link,
+td a:visited,
+.desc td a:link {
+  color: #111;
+  text-decoration: none;
+  border-bottom: 1px dashed #444;
+}
+
+td a:hover,
+.desc td a:hover {
+  background-color: #f0ece1;
+  border-bottom-style: solid;
+}
