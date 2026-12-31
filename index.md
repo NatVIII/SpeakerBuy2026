@@ -69,7 +69,7 @@ If we hit our extension goals you won't just be throwing money at nothing, you'r
 
 ## Fundraiser Progress...
 
-<div class="fundraiser-thermometer" role="progressbar" aria-label="Fundraiser progress" aria-valuemin="0" aria-valuemax="1698.29" aria-valuenow="0" style="--progress: 10%"> 
+<div class="fundraiser-thermometer" role="progressbar" aria-label="Fundraiser progress" aria-valuemin="0" aria-valuemax="1698.29" aria-valuenow="0" style="--progress: 0%"> 
   <div class="fundraiser-thermometer-track">
     <div class="fundraiser-thermometer-inner">
       <div class="fundraiser-thermometer-fill"></div>
